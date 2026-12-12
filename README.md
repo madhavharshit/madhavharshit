@@ -21,8 +21,10 @@ Computer Science undergraduate at **Thapar Institute of Engineering & Technology
     </td>
     <td valign="top" width="40%">
       <strong>GitHub by the numbers</strong><br><br>
-      <strong>140</strong> authored commits on default branches<br>
-      <strong>15</strong> repositories
+      <!-- profile-totals:start -->
+      <img src="https://img.shields.io/badge/Default--branch%20commits-142-2563eb?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Default-branch commits: 142"><br>
+      <img src="https://img.shields.io/badge/Total%20repositories-15-087f5b?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Total repositories: 15">
+      <!-- profile-totals:end -->
     </td>
   </tr>
 </table>
