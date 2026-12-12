@@ -50,7 +50,7 @@ jobs:
               request = Request("https://api.github.com" + path, data=data, headers=headers, method=method)
               try:
                   with urlopen(request, timeout=30) as response:
-                      return json.load(response)
+                      return [] if response.status == 204 else json.load(response)
               except HTTPError as exc:
                   raise SystemExit(f"GitHub API returned HTTP {exc.code}; totals were not published.") from None
               except URLError:
@@ -60,28 +60,45 @@ jobs:
               raise SystemExit("The statistics token must belong to the profile owner.")
 
           repo_count = 0
-          has_private_access = False
+          private_repos = []
           page = 1
           while True:
-              repos = github(f"/user/repos?affiliation=owner&per_page=100&page={page}", read_token)
-              repo_count += len(repos)
-              has_private_access = has_private_access or any(repo["private"] for repo in repos)
+              affiliation = "owner,collaborator,organization_member"
+              repos = github(f"/user/repos?affiliation={affiliation}&per_page=100&page={page}", read_token)
+              repo_count += sum(repo["owner"]["login"].casefold() == owner.casefold() for repo in repos)
+              private_repos.extend(repo["full_name"] for repo in repos if repo["private"])
               if len(repos) < 100:
                   break
               page += 1
-          if not has_private_access:
+          if not private_repos:
               raise SystemExit("The token cannot see any private repositories. Check its repository access.")
 
-          def count_commits(qualifier=""):
-              query = urlencode({"q": f"author:{owner}{qualifier}", "per_page": 1})
+          def count_search_commits(visibility):
+              query = urlencode({"q": f"author:{owner} is:{visibility}", "per_page": 1})
               result = github("/search/commits?" + query, read_token)
               if result["incomplete_results"]:
                   raise SystemExit("GitHub returned incomplete commit results; the previous totals were preserved.")
               return int(result["total_count"])
 
-          if count_commits(" is:private") == 0:
-              raise SystemExit("GitHub commit search returned no private commits for this token.")
-          commit_count = count_commits()
+          def count_contributor_commits(repository):
+              # GitHub exposes contributor totals with Metadata read permission.
+              page = 1
+              while True:
+                  path = f"/repos/{repository}/contributors?per_page=100&page={page}"
+                  contributors = github(path, read_token)
+                  for contributor in contributors:
+                      if contributor.get("login", "").casefold() == owner.casefold():
+                          return int(contributor["contributions"])
+                  if len(contributors) < 100:
+                      return 0
+                  page += 1
+
+          private_commits = count_search_commits("private")
+          if private_commits == 0:
+              private_commits = sum(count_contributor_commits(repo) for repo in private_repos)
+          if private_commits == 0:
+              raise SystemExit("The token returned no private commit activity; the previous totals were preserved.")
+          commit_count = count_search_commits("public") + private_commits
 
           write_token = os.environ["WRITE_TOKEN"]
           path = f"/repos/{os.environ['GITHUB_REPOSITORY']}/contents/README.md"
