@@ -22,7 +22,7 @@ Computer Science undergraduate at **Thapar Institute of Engineering & Technology
     <td valign="top" width="40%">
       <strong>GitHub by the numbers</strong><br><br>
       <!-- profile-totals:start -->
-      <img src="https://img.shields.io/badge/Default--branch%20commits-142-2563eb?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Default-branch commits: 142"><br>
+      <img src="https://img.shields.io/badge/Default--branch%20commits-143-2563eb?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Default-branch commits: 143"><br>
       <img src="https://img.shields.io/badge/Total%20repositories-15-087f5b?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Total repositories: 15">
       <!-- profile-totals:end -->
     </td>
