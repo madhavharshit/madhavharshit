@@ -1,6 +1,6 @@
 # 👋 Hi, I’m Harshit Madhav Pachauri
 
-### I build full-stack apps with applied AI and augmented reality.
+### Seeking machine learning engineering roles
 
 [![SkillBridge AR repository](https://img.shields.io/badge/SkillBridge_AR-repository-2f81f7?style=flat&logo=github)](https://github.com/madhavharshit/SkillBridge)
 [![Footscape live demo](https://img.shields.io/badge/Footscape-live_demo-238636?style=flat&logo=vercel)](https://footscape-phi.vercel.app/)
@@ -10,10 +10,9 @@
   <tr>
     <td valign="top" width="60%">
       <ul>
-        <li>🤖 I make manuals and training videos searchable with retrieval-augmented generation.</li>
-        <li>📱 I bring expert-reviewed procedures to mobile and AR training.</li>
-        <li>🔍 I build tools that show the evidence behind a result.</li>
-        <li>⚽ I built Footscape to help people find local football matches.</li>
+        <li>🐍 I build Python applications around machine learning models and data pipelines.</li>
+        <li>🤖 I’ve used embeddings, FAISS, and Whisper to make technical manuals and videos searchable.</li>
+        <li>🔍 I’ve built OCR pipelines that pull information from product photos and show the evidence behind each result.</li>
       </ul>
     </td>
     <td valign="top" width="40%">
@@ -43,23 +42,3 @@
 
 **Applied AI and vision** · FAISS, Whisper, PaddleOCR, Tesseract  
 **Mobile and AR** · React Native, Expo, MindAR, A-Frame
-
-## Featured Projects
-
-### [SkillBridge AR](https://github.com/madhavharshit/SkillBridge)
-
-Search technical manuals and training videos with source references. Turn that material into draft procedures, then bring expert-approved steps to workers through a mobile app and [AR guidance](https://github.com/madhavharshit/SkillBridge#7-augmented-reality-guidance).
-
-<details>
-<summary>Preview the SkillBridge dashboard</summary>
-<br>
-<img src="https://github.com/madhavharshit/SkillBridge/raw/main/docs/screenshots/dashboard-overview.jpeg" alt="SkillBridge AR dashboard showing the technical knowledge and training workflow" width="680">
-</details>
-
-### [Footscape ↗](https://footscape-phi.vercel.app/)
-
-Find local football matches, join a venue game, or organize one with your community.
-
-### [CompliScan](https://github.com/madhavharshit/CompliScan)
-
-Extract declarations from product-label photos with OCR and see the visual evidence behind each compliance check.
