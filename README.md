@@ -36,9 +36,13 @@ Computer Science undergraduate at **Thapar Institute of Engineering & Technology
 <table>
   <tr>
     <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="42" height="42"><br><strong>Python</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="42" height="42"><br><strong>JavaScript</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="42" height="42"><br><strong>React</strong></td>
+    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f50d.svg" alt="" width="42" height="42"><br><strong>RAG</strong></td>
+    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="" width="42" height="42"><br><strong>PyTorch</strong></td>
     <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" width="42" height="42"><br><strong>FastAPI</strong></td>
+    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="42" height="42"><br><strong>JavaScript</strong></td>
+    <td align="center" width="94"><img src="https://skillicons.dev/icons?i=express&amp;theme=dark" alt="" width="42" height="42"><br><strong>Express.js</strong></td>
+    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="42" height="42"><br><strong>Node.js</strong></td>
+    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="42" height="42"><br><strong>React</strong></td>
     <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" width="42" height="42"><br><strong>PostgreSQL</strong></td>
     <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="42" height="42"><br><strong>Docker</strong></td>
     <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="42" height="42"><br><strong>Git</strong></td>
