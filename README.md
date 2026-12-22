@@ -21,8 +21,8 @@ I’m a Computer Science undergraduate at **Thapar Institute of Engineering & Te
     <td align="center" width="40%" valign="middle">
       <strong>⚡ GitHub by the numbers</strong><br><br>
       <!-- profile-totals:start -->
-      <img src="https://img.shields.io/badge/Default--branch%20commits-172-2563eb?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Default-branch commits: 172"><br>
-      <img src="https://img.shields.io/badge/Total%20repositories-16-087f5b?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Total repositories: 16">
+      <img src="https://img.shields.io/badge/Default--branch%20commits-173-2563eb?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Default-branch commits: 173"><br>
+      <img src="https://img.shields.io/badge/Total%20repositories-17-087f5b?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Total repositories: 17">
       <!-- profile-totals:end -->
     </td>
   </tr>
