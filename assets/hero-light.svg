@@ -106,8 +106,8 @@
       <circle cx="40" cy="34" r="3.8" fill="#18181B" class="live-dot"/>
       <text x="54" y="37.5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#52525B">GITHUB.COM/MADHAVHARSHIT</text>
 
-      <rect x="641.4" y="22" width="226.6" height="23" rx="11.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
-      <text x="754.7" y="37" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" fill="#71717A">SYNCED · Dec 24, 2026 · 12:36 UTC</text>
+      <rect x="672.4" y="22" width="195.6" height="23" rx="11.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
+      <text x="770.2" y="37" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" fill="#71717A">17 REPOS · 153 CONTRIBUTIONS</text>
     </g>
 
     <!-- Identity & Animated Role Switcher -->
