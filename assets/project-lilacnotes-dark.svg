@@ -1,18 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="244" viewBox="0 0 440 244" fill="none">
   <defs>
     <linearGradient id="pbg-lilacnotes-dark" x1="0" y1="0" x2="440" y2="244" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#141B26"/>
-      <stop offset="100%" stop-color="#0E141E"/>
+      <stop offset="0%" stop-color="#15171C"/>
+      <stop offset="100%" stop-color="#0C0E12"/>
     </linearGradient>
     <radialGradient id="pglow-lilacnotes-dark" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(390 36) rotate(135) scale(185 130)">
-      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ptop-lilacnotes-dark" x1="20" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C084FC" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#C084FC" stop-opacity="0.85"/>
-      <stop offset="70%" stop-color="#A78BFA" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#F4F4F5" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F4F4F5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F4F4F5" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="pclip-lilacnotes-dark">
       <rect x="1" y="1" width="438" height="242" rx="16"/>
@@ -26,77 +25,77 @@
     }
     @keyframes scanBeam {
       0%, 100% { transform: translateY(0px); opacity: 0.95; }
-      50% { transform: translateY(25px); opacity: 0.6; }
+      50% { transform: translateY(25px); opacity: 0.55; }
     }
     @keyframes pulseSoft {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
+      50% { opacity: 0.5; }
     }
-    .float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+    .float-slow { animation: floatSlow 3.8s ease-in-out infinite; }
     .scan-beam { animation: scanBeam 2.8s ease-in-out infinite; }
-    .pulse-soft { animation: pulseSoft 2.6s ease-in-out infinite; }
+    .pulse-soft { animation: pulseSoft 2.8s ease-in-out infinite; }
   </style>
 
   <g clip-path="url(#pclip-lilacnotes-dark)">
     <rect x="0" y="0" width="440" height="244" rx="16" fill="url(#pbg-lilacnotes-dark)"/>
     <rect x="0" y="0" width="440" height="244" fill="url(#pglow-lilacnotes-dark)"/>
-    <rect x="0" y="0" width="440" height="2.2" fill="url(#ptop-lilacnotes-dark)"/>
+    <rect x="0" y="0" width="440" height="1.6" fill="url(#ptop-lilacnotes-dark)"/>
 
     <!-- Top Category Pill + Origin Badge -->
-    <rect x="24" y="22" width="141.6" height="21" rx="10.5" fill="#C084FC" fill-opacity="0.12" stroke="#C084FC" stroke-opacity="0.32" stroke-width="1"/>
-    <circle cx="35" cy="32.5" r="2.7" fill="#C084FC"/>
-    <text x="101.8" y="35.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#C084FC">NATIVE · E2EE SYNC</text>
-    <rect x="173.6" y="22" width="110.4" height="21" rx="10.5" fill="#182232" stroke="#283548" stroke-width="1"/><text x="228.8" y="35.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#64748B">fork · sawaransh</text>
+    <rect x="24" y="22" width="141.6" height="21" rx="10.5" fill="#181B21" stroke="#2C303A" stroke-width="1"/>
+    <circle cx="35" cy="32.5" r="2.5" fill="#F4F4F5"/>
+    <text x="101.8" y="35.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#E4E4E7">NATIVE · E2EE SYNC</text>
+    <rect x="173.6" y="22" width="110.4" height="21" rx="10.5" fill="none" stroke="#2C303A" stroke-width="1"/><text x="228.8" y="35.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#71717A">fork · sawaransh</text>
 
-    <!-- Bespoke Animated Domain Artwork -->
-    <rect x="356" y="20" width="60" height="60" rx="14" fill="#C084FC" fill-opacity="0.09" stroke="#C084FC" stroke-opacity="0.28" stroke-width="1"/>
+    <!-- Bespoke Animated Monochrome Artwork -->
+    <rect x="356" y="20" width="60" height="60" rx="14" fill="#1A1D23" stroke="#2A2E37" stroke-width="1"/>
         <g>
-          <rect x="368" y="31" width="28" height="36" rx="5" fill="#C084FC" fill-opacity="0.12" stroke="#C084FC" stroke-width="1.4"/>
-          <line x1="374" y1="40" x2="389" y2="40" stroke="#C084FC" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="374" y1="47" x2="386" y2="47" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="374" y1="54" x2="384" y2="54" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="368" y="31" width="28" height="36" rx="5" fill="#F4F4F5" fill-opacity="0.06" stroke="#A1A1AA" stroke-width="1.35"/>
+          <line x1="374" y1="40" x2="389" y2="40" stroke="#F4F4F5" stroke-width="1.7" stroke-linecap="round"/>
+          <line x1="374" y1="47" x2="386" y2="47" stroke="#71717A" stroke-width="1.7" stroke-linecap="round"/>
+          <line x1="374" y1="54" x2="384" y2="54" stroke="#71717A" stroke-width="1.7" stroke-linecap="round"/>
           <g class="pulse-soft">
-            <rect x="387" y="48" width="18" height="15" rx="4" fill="#C084FC" stroke="#141B26" stroke-width="1.5"/>
-            <path d="M391.5 48 V44.5 A4.5 4.5 0 0 1 400.5 44.5 V48" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="387" y="48" width="18" height="15" rx="4" fill="#F4F4F5" stroke="#1A1D23" stroke-width="1.5"/>
+            <path d="M391.5 48 V44.5 A4.5 4.5 0 0 1 400.5 44.5 V48" fill="none" stroke="#F4F4F5" stroke-width="1.7" stroke-linecap="round"/>
             <circle cx="396" cy="55.5" r="1.8" fill="#0D1117"/>
           </g>
         </g>
 
     <!-- Project Title & Description -->
-    <text x="24" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4" fill="#F0F6FC">LilacNotes</text>
-    <text x="24" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">Lilac Notes for Android and macOS. Offline</text><text x="24" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">Markdown notes, checklists and self-hostable</text><text x="24" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">encrypted sync.</text>
+    <text x="24" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#FAFAFA">LilacNotes</text>
+    <text x="24" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#A1A1AA">Lilac Notes for Android and macOS. Offline</text><text x="24" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#A1A1AA">Markdown notes, checklists and self-hostable</text><text x="24" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#A1A1AA">encrypted sync.</text>
 
     <!-- Tech Stack Chips -->
-    <g><rect x="24.0" y="162.0" width="57.0" height="22.0" rx="11.0" fill="#182232" stroke="#283548" stroke-width="1"/><text x="52.5" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#CBD5E1">Kotlin</text></g><g><rect x="88.0" y="162.0" width="63.5" height="22.0" rx="11.0" fill="#182232" stroke="#283548" stroke-width="1"/><text x="119.8" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#CBD5E1">Android</text></g><g><rect x="158.5" y="162.0" width="50.5" height="22.0" rx="11.0" fill="#182232" stroke="#283548" stroke-width="1"/><text x="183.8" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#CBD5E1">macOS</text></g><g><rect x="216.0" y="162.0" width="70.0" height="22.0" rx="11.0" fill="#182232" stroke="#283548" stroke-width="1"/><text x="251.0" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#CBD5E1">Markdown</text></g>
+    <g><rect x="24.0" y="162.0" width="57.0" height="22.0" rx="11.0" fill="#181B21" stroke="#2C303A" stroke-width="1"/><text x="52.5" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#D4D4D8">Kotlin</text></g><g><rect x="88.0" y="162.0" width="63.5" height="22.0" rx="11.0" fill="#181B21" stroke="#2C303A" stroke-width="1"/><text x="119.8" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#D4D4D8">Android</text></g><g><rect x="158.5" y="162.0" width="50.5" height="22.0" rx="11.0" fill="#181B21" stroke="#2C303A" stroke-width="1"/><text x="183.8" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#D4D4D8">macOS</text></g><g><rect x="216.0" y="162.0" width="70.0" height="22.0" rx="11.0" fill="#181B21" stroke="#2C303A" stroke-width="1"/><text x="251.0" y="176.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#D4D4D8">Markdown</text></g>
 
     <!-- Divider -->
-    <line x1="24" y1="200" x2="416" y2="200" stroke="#1F2937" stroke-width="1"/>
+    <line x1="24" y1="200" x2="416" y2="200" stroke="#232730" stroke-width="1"/>
 
-    <!-- Footer Telemetry Row -->
-    <circle cx="30" cy="222" r="4.5" fill="#A97BFF"/>
-    <text x="41" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#94A3B8">Kotlin</text>
+    <!-- Footer Telemetry Row (Pure Monochrome) -->
+    <circle cx="30" cy="222" r="4" fill="#D4D4D8"/>
+    <text x="41" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#E4E4E7">Kotlin</text>
 
     <!-- Stars -->
     <path d="M101.4 217.5 L103.0 220.7 L106.5 221.2 L103.9 223.6 L104.5 227.1 L101.4 225.4 L98.3 227.1 L98.9 223.6 L96.3 221.2 L99.8 220.7 Z"
-          fill="none" stroke="#64748B" stroke-width="1.2" stroke-linejoin="round"/>
-    <text x="111.4" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94A3B8">0</text>
+          fill="none" stroke="#71717A" stroke-width="1.2" stroke-linejoin="round"/>
+    <text x="111.4" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#A1A1AA">0</text>
 
     <!-- Forks -->
-    <g stroke="#64748B" stroke-width="1.2" fill="none" stroke-linecap="round">
+    <g stroke="#71717A" stroke-width="1.2" fill="none" stroke-linecap="round">
       <circle cx="145.4" cy="218.5" r="1.7"/>
       <circle cx="151.4" cy="218.5" r="1.7"/>
       <circle cx="148.4" cy="226.2" r="1.7"/>
       <path d="M145.4 220.2 V222.2 Q145.4 223.5 148.4 223.5 Q151.4 223.5 151.4 220.2 M148.4 223.5 V224.5"/>
     </g>
-    <text x="158.4" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94A3B8">0</text>
+    <text x="158.4" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#A1A1AA">0</text>
 
     <!-- Synced Age -->
-    <text x="195.4" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#64748B">· 12m ago</text>
+    <text x="195.4" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#71717A">· 3h ago</text>
 
-    <!-- Click Action Pill -->
-    <rect x="334" y="210" width="82" height="23" rx="11.5" fill="#C084FC" fill-opacity="0.12" stroke="#C084FC" stroke-opacity="0.36" stroke-width="1"/>
-    <text x="375" y="225" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" fill="#C084FC">Explore ↗</text>
+    <!-- Inverted Monochrome Explore Pill -->
+    <rect x="334" y="210" width="82" height="23" rx="11.5" fill="#F4F4F5"/>
+    <text x="375" y="225" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" fill="#09090B">Explore ↗</text>
   </g>
 
-  <rect x="0.75" y="0.75" width="438.5" height="242.5" rx="16" stroke="#222C3C" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="438.5" height="242.5" rx="16" stroke="#262A33" stroke-width="1.2"/>
 </svg>
