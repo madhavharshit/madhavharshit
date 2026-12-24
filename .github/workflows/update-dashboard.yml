@@ -1,0 +1,47 @@
+name: Sync Dynamic GitHub Dashboard
+
+on:
+  schedule:
+    # Auto-refresh live telemetry, repo stats, languages & activity every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_dashboard.py"
+      - ".github/workflows/update-dashboard.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live GitHub telemetry & regenerate SVG dashboard
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: python3 scripts/generate_dashboard.py
+
+      - name: Commit updated dashboard SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          if git diff --staged --quiet; then
+            echo "Dashboard assets already up to date."
+          else
+            git commit -m "chore(dashboard): sync live GitHub telemetry [skip ci]"
+            git push
+          fi

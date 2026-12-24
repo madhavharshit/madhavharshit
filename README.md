@@ -1,51 +1,135 @@
-<img src="./profile-banner.svg" width="100%" alt="Harshit Madhav Pachauri • Machine Learning, Agentic AI and Computer Vision">
+<div align="center">
 
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HERO COMMAND CENTER (Auto-adapts to GitHub Dark & Light Mode)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<a href="https://github.com/madhavharshit">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img src="./assets/hero-dark.svg" alt="Harshit Madhav Pachauri — Applied AI, Full-Stack & AR Engineering Dashboard" width="100%" />
+  </picture>
+</a>
+
+<br /><br />
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     QUICK NAVIGATION BAR
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<a href="https://www.linkedin.com/in/harshit-madhav-pachauri/">
+  <img src="https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" />
+</a>
+&nbsp;
+<a href="https://madhavharshit.github.io/Portfolio/">
+  <img src="https://img.shields.io/badge/Portfolio-0D1117?style=for-the-badge&logo=vercel&logoColor=C084FC" alt="Portfolio" />
+</a>
+&nbsp;
+<a href="https://github.com/madhavharshit/SkillBridge">
+  <img src="https://img.shields.io/badge/SkillBridge_AR-0D1117?style=for-the-badge&logo=python&logoColor=38BDF8" alt="SkillBridge" />
+</a>
+&nbsp;
+<a href="https://github.com/madhavharshit/CompliScan">
+  <img src="https://img.shields.io/badge/CompliScan_OCR-0D1117?style=for-the-badge&logo=opencv&logoColor=34D399" alt="CompliScan" />
+</a>
+&nbsp;
+<a href="https://github.com/madhavharshit/LilacNotes">
+  <img src="https://img.shields.io/badge/LilacNotes-0D1117?style=for-the-badge&logo=kotlin&logoColor=C084FC" alt="LilacNotes" />
+</a>
+&nbsp;
+<a href="https://footscape-phi.vercel.app/">
+  <img src="https://img.shields.io/badge/Footscape_Live-0D1117?style=for-the-badge&logo=javascript&logoColor=FBBF24" alt="Footscape Live" />
+</a>
+
+</div>
+
+<br />
+
+### Featured Projects
+
+<div align="center">
+
+<!-- Row 1: SkillBridge & CompliScan (Borderless Clickable 2x2 Bento Grid) -->
 <p align="center">
-  <a href="https://www.linkedin.com/in/harshit-madhav-pachauri/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-1668C7?style=for-the-badge"></a>
-  <a href="https://madhavharshit.github.io/Portfolio/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-7445C9?style=for-the-badge"></a>
-  <a href="https://github.com/madhavharshit/SkillBridge"><img alt="SkillBridge AR" src="https://img.shields.io/badge/SkillBridge%20AR-087C88?style=for-the-badge"></a>
-  <a href="https://footscape-phi.vercel.app/"><img alt="Footscape" src="https://img.shields.io/badge/Footscape-147C54?style=for-the-badge"></a>
-  <a href="https://github.com/madhavharshit/CompliScan"><img alt="CompliScan" src="https://img.shields.io/badge/CompliScan-BB426D?style=for-the-badge"></a>
+  <a href="https://github.com/madhavharshit/SkillBridge">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-skillbridge-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/project-skillbridge-light.svg" />
+      <img src="./assets/project-skillbridge-dark.svg" alt="SkillBridge — Technical manuals to searchable knowledge and mobile AR training" width="48.8%" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/madhavharshit/CompliScan">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-compliscan-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/project-compliscan-light.svg" />
+      <img src="./assets/project-compliscan-dark.svg" alt="CompliScan — OCR-powered product-label compliance inspection platform" width="48.8%" />
+    </picture>
+  </a>
 </p>
 
-I’m a Computer Science undergraduate at **Thapar Institute of Engineering & Technology**. I build machine learning systems that help people find answers in documents, videos, and images. I’m also exploring agentic AI.
+<!-- Row 2: LilacNotes & Footscape -->
+<p align="center">
+  <a href="https://github.com/madhavharshit/LilacNotes">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-lilacnotes-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/project-lilacnotes-light.svg" />
+      <img src="./assets/project-lilacnotes-dark.svg" alt="LilacNotes — Offline Markdown notes for Android and macOS with encrypted sync" width="48.8%" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/madhavharshit/Footscape">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-footscape-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/project-footscape-light.svg" />
+      <img src="./assets/project-footscape-dark.svg" alt="Footscape — Football Community Management Platform" width="48.8%" />
+    </picture>
+  </a>
+</p>
 
-<table>
-  <tr>
-    <td width="60%" valign="middle">
-      <strong>🔎 &nbsp; Search &amp; retrieval</strong><br>
-      I use Whisper and FAISS to connect questions to the right page or video timestamp.<br><br>
-      <strong>📸 &nbsp; Computer vision</strong><br>
-      I use OCR to check product labels and show the evidence behind each result.
-    </td>
-    <td align="center" width="40%" valign="middle">
-      <strong>⚡ GitHub by the numbers</strong><br><br>
-      <!-- profile-totals:start -->
-      <img src="https://img.shields.io/badge/Default--branch%20commits-175-2563eb?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Default-branch commits: 175"><br>
-      <img src="https://img.shields.io/badge/Total%20repositories-17-087f5b?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Total repositories: 17">
-      <!-- profile-totals:end -->
-    </td>
-  </tr>
-</table>
+</div>
 
-## Favorite Tech
+<br />
 
-<table align="center"><tr>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="42" height="42"><br><strong>Python</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f50d.svg" alt="" width="42" height="42"><br><strong>RAG</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt="" width="42" height="42"><br><strong>PyTorch</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" width="42" height="42"><br><strong>FastAPI</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="42" height="42"><br><strong>JavaScript</strong></td>
-    <td align="center" width="94"><img src="https://skillicons.dev/icons?i=express&amp;theme=dark" alt="" width="42" height="42"><br><strong>Express.js</strong></td>
-</tr></table>
+### Live Telemetry & Language DNA
 
-<table align="center"><tr>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="42" height="42"><br><strong>Node.js</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="42" height="42"><br><strong>React</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" width="42" height="42"><br><strong>PostgreSQL</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="42" height="42"><br><strong>Docker</strong></td>
-    <td align="center" width="94"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="42" height="42"><br><strong>Git</strong></td>
-</tr></table>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+    <img src="./assets/telemetry-dark.svg" alt="Live GitHub Activity Telemetry and Language DNA" width="100%" />
+  </picture>
+</div>
 
-<p align="center"><strong>Applied AI &amp; vision</strong> · FAISS, Whisper, PaddleOCR, Tesseract<br>
-<strong>Mobile &amp; AR</strong> · React Native, Expo, MindAR, A-Frame</p>
+<br />
+
+### Engineering Stack
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img src="./assets/stack-dark.svg" alt="Engineering Stack — Applied AI, Backend, Web & Mobile, Spatial AR & DevOps" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+### Live Activity Pulse
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg" />
+    <img src="./assets/activity-dark.svg" alt="Live GitHub Activity Feed" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+<div align="center">
+  <sub>
+    Dashboard telemetry is dynamically regenerated every 6 hours via
+    <a href="./.github/workflows/update-dashboard.yml">GitHub Actions</a> ·
+    Supports GitHub Dark &amp; Light themes automatically
+  </sub>
+</div>
