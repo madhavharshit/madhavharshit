@@ -95,35 +95,17 @@ FEATURED_PROJECTS: list[dict[str, Any]] = [
     },
 ]
 
-TECH_DOMAINS = [
-    {
-        "num": "01",
-        "title": "Applied AI, ML & Computer Vision",
-        "subtitle": "Agentic AI, retrieval pipelines & OCR",
-        "icon": "brain",
-        "items": ["PyTorch", "RAG", "FAISS", "Whisper", "PaddleOCR"],
-    },
-    {
-        "num": "02",
-        "title": "Backend & Data Systems",
-        "subtitle": "High-speed APIs, SQL & encrypted sync",
-        "icon": "server",
-        "items": ["Python", "FastAPI", "Node.js", "Express", "PostgreSQL"],
-    },
-    {
-        "num": "03",
-        "title": "Web, Mobile & Native",
-        "subtitle": "Cross-platform & desktop apps",
-        "icon": "layers",
-        "items": ["Kotlin", "JavaScript", "React", "React Native", "Expo"],
-    },
-    {
-        "num": "04",
-        "title": "Spatial AR & DevOps",
-        "subtitle": "WebAR experiences & CI/CD automation",
-        "icon": "cube",
-        "items": ["MindAR", "A-Frame", "Docker", "Git", "Actions"],
-    },
+# Single-line monochrome tech stack tiles rendered inside the Hero card
+HERO_STACK_TILES: list[tuple[str, str]] = [
+    ("python", "Python"),
+    ("pytorch", "PyTorch"),
+    ("fastapi", "FastAPI"),
+    ("rag", "RAG"),
+    ("kotlin", "Kotlin"),
+    ("javascript", "JavaScript"),
+    ("react", "React"),
+    ("postgres", "PostgreSQL"),
+    ("docker", "Docker"),
 ]
 
 # Swiss Editorial Monochrome Palette (Pure Neutral Zinc/Obsidian & Alabaster/Ink)
@@ -305,22 +287,14 @@ def collect_telemetry() -> dict[str, Any]:
     else:
         repo_count = 17
 
-    # GraphQL Contribution Calendar (live inside GitHub Actions with PROFILE_STATS_TOKEN / GITHUB_TOKEN)
+    # GraphQL Contribution Calendar (live inside GitHub Actions)
     yearly_contributions: int | None = None
-    current_streak: int | None = None
-
     gql_query = """
     query($login: String!) {
       user(login: $login) {
         contributionsCollection {
           contributionCalendar {
             totalContributions
-            weeks {
-              contributionDays {
-                contributionCount
-                date
-              }
-            }
           }
         }
       }
@@ -328,20 +302,9 @@ def collect_telemetry() -> dict[str, Any]:
     """
     gql_resp = github_graphql(gql_query, {"login": USERNAME})
     try:
-        cal = gql_resp["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-        yearly_contributions = int(cal["totalContributions"])
-        weeks = cal["weeks"]
-        all_days = [d for w in weeks for d in w["contributionDays"]]
-        streak = 0
-        for idx, day in enumerate(reversed(all_days)):
-            c = int(day["contributionCount"])
-            if c > 0:
-                streak += 1
-            elif idx == 0:
-                continue
-            else:
-                break
-        current_streak = streak
+        yearly_contributions = int(
+            gql_resp["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        )
     except (TypeError, KeyError, IndexError):
         pass
 
@@ -351,7 +314,6 @@ def collect_telemetry() -> dict[str, Any]:
         "live_connected": live_connected,
         "repo_count": repo_count,
         "yearly_contributions": yearly_contributions,
-        "current_streak": current_streak,
         "projects": enriched_projects,
     }
 
@@ -394,29 +356,21 @@ def render_pills(
     bg: str,
     border: str,
     text_color: str,
-    dot_color: str | None = None,
     height: float = 23.0,
     gap: float = 7.0,
     max_x: float = 416.0,
 ) -> str:
     parts: list[str] = []
     cx = x_start
-    for idx, label in enumerate(items):
+    for label in items:
         w = est_pill_width(label, char_w=6.5, pad_x=18.0)
         if cx + w > max_x:
             break
-        dot_svg = ""
-        text_x = cx + w / 2
-        if dot_color and idx == 0:
-            w += 8
-            dot_svg = f'<circle cx="{cx + 10:.1f}" cy="{y + height / 2:.1f}" r="2.4" fill="{dot_color}"/>'
-            text_x = cx + w / 2 + 4
         parts.append(
             f'<g>'
             f'<rect x="{cx:.1f}" y="{y:.1f}" width="{w:.1f}" height="{height:.1f}" rx="{height/2:.1f}" '
             f'fill="{bg}" stroke="{border}" stroke-width="1"/>'
-            f'{dot_svg}'
-            f'<text x="{text_x:.1f}" y="{y + height / 2 + 3.6:.1f}" text-anchor="middle" '
+            f'<text x="{cx + w / 2:.1f}" y="{y + height / 2 + 3.6:.1f}" text-anchor="middle" '
             f'font-family="{FONT_MONO}" font-size="10.5" font-weight="500" fill="{text_color}">{escape(label)}</text>'
             f'</g>'
         )
@@ -425,41 +379,109 @@ def render_pills(
 
 
 # ---------------------------------------------------------------------------
-# Component 1: Monochrome Hero Banner (900 x 276)
+# Monochrome Minimalist Tech Icons (centered around cx, cy — ~14x14px)
+# ---------------------------------------------------------------------------
+
+def render_tech_icon(key: str, cx: float, cy: float, t: dict[str, str]) -> str:
+    c = t["accent"]
+    s = t["text_secondary"]
+    if key == "python":
+        # Geometric interlocking dual-bracket emblem
+        return (
+            f'<path d="M{cx-4:.1f} {cy-1.5:.1f} V{cy-4.5:.1f} A2 2 0 0 1 {cx-2:.1f} {cy-6.5:.1f} H{cx+2.5:.1f} A2 2 0 0 1 {cx+4.5:.1f} {cy-4.5:.1f} V{cy-1.5:.1f} A2 2 0 0 1 {cx+2.5:.1f} {cy+0.5:.1f} H{cx-2.5:.1f}" fill="none" stroke="{c}" stroke-width="1.35" stroke-linecap="round"/>'
+            f'<path d="M{cx+4:.1f} {cy+1.5:.1f} V{cy+4.5:.1f} A2 2 0 0 1 {cx+2:.1f} {cy+6.5:.1f} H{cx-2.5:.1f} A2 2 0 0 1 {cx-4.5:.1f} {cy+4.5:.1f} V{cy+1.5:.1f} A2 2 0 0 1 {cx-2.5:.1f} {cy-0.5:.1f} H{cx+2.5:.1f}" fill="none" stroke="{s}" stroke-width="1.35" stroke-linecap="round"/>'
+            f'<circle cx="{cx-1.6:.1f}" cy="{cy-4:.1f}" r="0.9" fill="{c}"/>'
+            f'<circle cx="{cx+1.6:.1f}" cy="{cy+4:.1f}" r="0.9" fill="{s}"/>'
+        )
+    if key == "pytorch":
+        # Open ring + spark dot
+        return (
+            f'<path d="M{cx+4.2:.1f} {cy-3.8:.1f} A5.7 5.7 0 1 1 {cx-0.2:.1f} {cy-5.7:.1f}" fill="none" stroke="{c}" stroke-width="1.45" stroke-linecap="round"/>'
+            f'<circle cx="{cx+3.2:.1f}" cy="{cy-5.2:.1f}" r="1.3" fill="{c}"/>'
+        )
+    if key == "fastapi":
+        # Lightning bolt inside circle
+        return (
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6.3" fill="none" stroke="{s}" stroke-width="1.2"/>'
+            f'<polygon points="{cx+0.8:.1f},{cy-4.2:.1f} {cx-3.1:.1f},{cy+0.6:.1f} {cx-0.2:.1f},{cy+0.6:.1f} {cx-0.9:.1f},{cy+4.2:.1f} {cx+3.1:.1f},{cy-0.6:.1f} {cx+0.2:.1f},{cy-0.6:.1f}" fill="{c}"/>'
+        )
+    if key == "rag":
+        # Connected vector knowledge triangle
+        return (
+            f'<path d="M{cx-4.5:.1f} {cy-3:.1f} L{cx+4.8:.1f} {cy-3.8:.1f} L{cx:.1f} {cy+4.8:.1f} Z" fill="none" stroke="{s}" stroke-width="1.2"/>'
+            f'<circle cx="{cx-4.5:.1f}" cy="{cy-3:.1f}" r="1.8" fill="{c}"/>'
+            f'<circle cx="{cx+4.8:.1f}" cy="{cy-3.8:.1f}" r="1.8" fill="{c}"/>'
+            f'<circle cx="{cx:.1f}" cy="{cy+4.8:.1f}" r="1.8" fill="{c}"/>'
+        )
+    if key == "kotlin":
+        # Crisp geometric Kotlin K-wedge
+        return (
+            f'<polygon points="{cx-5.2:.1f},{cy-5.2:.1f} {cx+5.2:.1f},{cy-5.2:.1f} {cx+0.2:.1f},{cy:.1f} {cx+5.2:.1f},{cy+5.2:.1f} {cx-5.2:.1f},{cy+5.2:.1f}" fill="{c}" fill-opacity="0.16" stroke="{c}" stroke-width="1.3" stroke-linejoin="round"/>'
+        )
+    if key == "javascript":
+        # Clean rounded JS keycap monogram
+        return (
+            f'<rect x="{cx-6.2:.1f}" y="{cy-6.2:.1f}" width="12.4" height="12.4" rx="2.6" fill="none" stroke="{s}" stroke-width="1.25"/>'
+            f'<text x="{cx+0.3:.1f}" y="{cy+3.3:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.5" font-weight="800" fill="{c}">JS</text>'
+        )
+    if key == "react":
+        # Iconic atomic 3-orbit emblem
+        return (
+            f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="6.6" ry="2.6" fill="none" stroke="{s}" stroke-width="1.1"/>'
+            f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="6.6" ry="2.6" fill="none" stroke="{s}" stroke-width="1.1" transform="rotate(60 {cx:.1f} {cy:.1f})"/>'
+            f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="6.6" ry="2.6" fill="none" stroke="{s}" stroke-width="1.1" transform="rotate(-60 {cx:.1f} {cy:.1f})"/>'
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.5" fill="{c}"/>'
+        )
+    if key == "postgres":
+        # Crisp stacked database cylinder
+        return (
+            f'<ellipse cx="{cx:.1f}" cy="{cy-4:.1f}" rx="5.5" ry="2.1" fill="none" stroke="{c}" stroke-width="1.25"/>'
+            f'<path d="M{cx-5.5:.1f} {cy-4:.1f} V{cy+4:.1f} A5.5 2.1 0 0 0 {cx+5.5:.1f} {cy+4:.1f} V{cy-4:.1f}" fill="none" stroke="{s}" stroke-width="1.25"/>'
+            f'<path d="M{cx-5.5:.1f} {cy:.1f} A5.5 2.1 0 0 0 {cx+5.5:.1f} {cy:.1f}" fill="none" stroke="{s}" stroke-width="1.1"/>'
+        )
+    # docker: clean container stack
+    return (
+        f'<rect x="{cx-5.8:.1f}" y="{cy-1:.1f}" width="3.4" height="3" rx="0.6" fill="none" stroke="{c}" stroke-width="1.15"/>'
+        f'<rect x="{cx-1.6:.1f}" y="{cy-1:.1f}" width="3.4" height="3" rx="0.6" fill="none" stroke="{c}" stroke-width="1.15"/>'
+        f'<rect x="{cx+2.6:.1f}" y="{cy-1:.1f}" width="3.4" height="3" rx="0.6" fill="none" stroke="{c}" stroke-width="1.15"/>'
+        f'<rect x="{cx-1.6:.1f}" y="{cy-4.8:.1f}" width="3.4" height="3" rx="0.6" fill="none" stroke="{s}" stroke-width="1.15"/>'
+        f'<path d="M{cx-6.6:.1f} {cy+3.5:.1f} H{cx+6.4:.1f} Q{cx+4.5:.1f} {cy+6.2:.1f} {cx:.1f} {cy+6.2:.1f} Q{cx-4.8:.1f} {cy+6.2:.1f} {cx-6.6:.1f} {cy+3.5:.1f} Z" fill="none" stroke="{c}" stroke-width="1.2"/>'
+    )
+
+
+# ---------------------------------------------------------------------------
+# Component 1: Monochrome Hero Banner with Single-Line Tech Tiles (900 x 276)
 # ---------------------------------------------------------------------------
 
 def render_hero(data: dict[str, Any], mode: str) -> str:
     t = THEMES[mode]
     status_text = f"GITHUB.COM/{data['username'].upper()}"
-    sync_pill = f"SYNCED · {data['synced_label']}" if data["live_connected"] else "AUTO-SYNC · EVERY 6H"
+    if data["yearly_contributions"] is not None:
+        sync_pill = f"{data['repo_count']} REPOS · {data['yearly_contributions']} CONTRIBUTIONS"
+    elif data["live_connected"]:
+        sync_pill = f"SYNCED · {data['synced_label']}"
+    else:
+        sync_pill = "AUTO-SYNC · EVERY 6H"
 
-    contrib_val = str(data["yearly_contributions"]) if data["yearly_contributions"] is not None else "130+"
-    streak_val = f"{data['current_streak']}d" if data["current_streak"] is not None else "9d"
+    # Single horizontal line of 9 uniform monochrome tech tiles spanning x=32..868 (836px)
+    n_tiles = len(HERO_STACK_TILES)
+    tile_gap = 10.0
+    total_w = 836.0
+    tile_w = (total_w - tile_gap * (n_tiles - 1)) / n_tiles  # 84.0px exact
+    tile_h = 50.0
+    tile_y = 198.0
 
-    kpis = [
-        ("CONTRIBUTIONS (1Y)", contrib_val),
-        ("ACTIVE STREAK", streak_val),
-        ("REPOSITORIES", f"{data['repo_count']:02d}"),
-        ("FEATURED BUILDS", f"{len(data['projects']):02d}"),
-    ]
-
-    kpi_svg = []
-    kpi_x = 32.0
-    kpi_y = 196
-    kpi_w = 198.5
-    kpi_gap = 14.0
-    for idx, (label, value) in enumerate(kpis):
-        x = kpi_x + idx * (kpi_w + kpi_gap)
-        bar_op = "0.95" if idx == 0 else ("0.65" if idx == 1 else "0.4")
-        kpi_svg.append(
+    tiles_svg = []
+    for idx, (icon_key, label) in enumerate(HERO_STACK_TILES):
+        tx = 32.0 + idx * (tile_w + tile_gap)
+        cx = tx + tile_w / 2.0
+        tiles_svg.append(
             f'<g>'
-            f'<rect x="{x:.1f}" y="{kpi_y}" width="{kpi_w:.1f}" height="54" rx="12" '
-            f'fill="{t["subcard"]}" fill-opacity="0.82" stroke="{t["subcard_border"]}" stroke-width="1"/>'
-            f'<rect x="{x + 12:.1f}" y="{kpi_y + 13}" width="2.5" height="28" rx="1.25" fill="{t["accent"]}" opacity="{bar_op}"/>'
-            f'<text x="{x + 25:.1f}" y="{kpi_y + 23}" font-family="{FONT_MONO}" font-size="9.5" '
-            f'font-weight="600" letter-spacing="0.9" fill="{t["text_muted"]}">{escape(label)}</text>'
-            f'<text x="{x + 25:.1f}" y="{kpi_y + 43}" font-family="{FONT_SANS}" font-size="17" '
-            f'font-weight="700" fill="{t["text_primary"]}">{escape(value)}</text>'
+            f'<rect x="{tx:.1f}" y="{tile_y:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" rx="11" '
+            f'fill="{t["subcard"]}" fill-opacity="0.86" stroke="{t["subcard_border"]}" stroke-width="1"/>'
+            f'{render_tech_icon(icon_key, cx, tile_y + 18.5, t)}'
+            f'<text x="{cx:.1f}" y="{tile_y + 40.5:.1f}" text-anchor="middle" '
+            f'font-family="{FONT_SANS}" font-size="10.2" font-weight="600" fill="{t["text_bright"]}">{escape(label)}</text>'
             f'</g>'
         )
 
@@ -593,10 +615,11 @@ def render_hero(data: dict[str, Any], mode: str) -> str:
       </g>
     </g>
 
-    <text x="32" y="160" font-family="{FONT_SANS}" font-size="14.2" font-weight="400" fill="{t['text_secondary']}">{escape(BIO_TAGLINE)}</text>
+    <text x="32" y="158" font-family="{FONT_SANS}" font-size="14.2" font-weight="400" fill="{t['text_secondary']}">{escape(BIO_TAGLINE)}</text>
 
-    <!-- Bottom 4-Tile Live KPI Strip -->
-    {"".join(kpi_svg)}
+    <!-- Single-Line Tech Stack Strip -->
+    <text x="32" y="187" font-family="{FONT_MONO}" font-size="9" font-weight="600" letter-spacing="1.4" fill="{t['text_muted']}">CORE STACK</text>
+    {"".join(tiles_svg)}
   </g>
 
   <rect x="0.75" y="0.75" width="898.5" height="274.5" rx="18" stroke="{t['border']}" stroke-width="1.2"/>
@@ -814,89 +837,6 @@ def render_project_card(project: dict[str, Any], mode: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Component 3: Monochrome Engineering Stack Architecture (900 x 242)
-# ---------------------------------------------------------------------------
-
-def render_domain_icon(icon: str, x: float, y: float, t: dict[str, str]) -> str:
-    accent = t["accent"]
-    box = f'<rect x="{x}" y="{y}" width="32" height="32" rx="9" fill="{t["subcard"]}" stroke="{t["subcard_border"]}" stroke-width="1"/>'
-    cx, cy = x + 16, y + 16
-    if icon == "brain":
-        return box + (
-            f'<circle cx="{cx - 4}" cy="{cy - 3}" r="2.1" fill="{accent}"/>'
-            f'<circle cx="{cx + 5}" cy="{cy - 4}" r="2.1" fill="{accent}"/>'
-            f'<circle cx="{cx}" cy="{cy + 5}" r="2.1" fill="{accent}"/>'
-            f'<path d="M{cx - 4} {cy - 3} L{cx + 5} {cy - 4} L{cx} {cy + 5} Z" fill="none" stroke="{accent}" stroke-width="1.25"/>'
-        )
-    if icon == "server":
-        return box + (
-            f'<rect x="{cx - 7}" y="{cy - 6}" width="14" height="5" rx="1.5" fill="none" stroke="{accent}" stroke-width="1.25"/>'
-            f'<rect x="{cx - 7}" y="{cy + 1}" width="14" height="5" rx="1.5" fill="none" stroke="{accent}" stroke-width="1.25"/>'
-            f'<circle cx="{cx - 4}" cy="{cy - 3.5}" r="1" fill="{accent}"/>'
-            f'<circle cx="{cx - 4}" cy="{cy + 3.5}" r="1" fill="{accent}"/>'
-        )
-    if icon == "layers":
-        return box + (
-            f'<polygon points="{cx},{cy - 7} {cx + 8},{cy - 2.5} {cx},{cy + 2} {cx - 8},{cy - 2.5}" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-width="1.25"/>'
-            f'<polyline points="{cx - 8},{cy + 2} {cx},{cy + 6.5} {cx + 8},{cy + 2}" fill="none" stroke="{accent}" stroke-width="1.25" stroke-linecap="round"/>'
-        )
-    return box + (
-        f'<polygon points="{cx},{cy - 7} {cx + 7},{cy - 3} {cx},{cy + 1} {cx - 7},{cy - 3}" fill="{accent}" fill-opacity="0.16" stroke="{accent}" stroke-width="1.2"/>'
-        f'<path d="M{cx - 7} {cy - 3} V{cy + 4} L{cx} {cy + 8} L{cx + 7} {cy + 4} V{cy - 3} M{cx} {cy + 1} V{cy + 8}" fill="none" stroke="{accent}" stroke-width="1.2"/>'
-    )
-
-
-def render_stack(mode: str) -> str:
-    t = THEMES[mode]
-    cells = []
-    cell_w = 442
-    cell_h = 113
-    gap_x = 16
-    gap_y = 16
-
-    for idx, dom in enumerate(TECH_DOMAINS):
-        col = idx % 2
-        row = idx // 2
-        x = col * (cell_w + gap_x)
-        y = row * (cell_h + gap_y)
-
-        pills = render_pills(
-            dom["items"],
-            x_start=x + 20,
-            y=y + 72,
-            bg=t["pill_bg"],
-            border=t["pill_border"],
-            text_color=t["pill_text"],
-            dot_color=t["accent_soft"],
-            height=24,
-            gap=7,
-            max_x=x + cell_w - 16,
-        )
-
-        cells.append(
-            f'<g>'
-            f'<rect x="{x + 0.75}" y="{y + 0.75}" width="{cell_w - 1.5}" height="{cell_h - 1.5}" rx="15" '
-            f'fill="url(#sbg-{mode})" stroke="{t["border"]}" stroke-width="1.2"/>'
-            f'{render_domain_icon(dom["icon"], x + 20, y + 20, t)}'
-            f'<text x="{x + 64}" y="{y + 34}" font-family="{FONT_SANS}" font-size="14.5" font-weight="700" fill="{t["text_primary"]}">{escape(dom["title"])}</text>'
-            f'<text x="{x + 64}" y="{y + 51}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["text_muted"]}">{escape(dom["subtitle"])}</text>'
-            f'<text x="{x + cell_w - 20}" y="{y + 34}" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["text_muted"]}">{dom["num"]}</text>'
-            f'{pills}'
-            f'</g>'
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="242" viewBox="0 0 900 242" fill="none">
-  <defs>
-    <linearGradient id="sbg-{mode}" x1="0" y1="0" x2="0" y2="242" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="{t['card_top']}"/>
-      <stop offset="100%" stop-color="{t['card_bot']}"/>
-    </linearGradient>
-  </defs>
-  {"".join(cells)}
-</svg>'''
-
-
-# ---------------------------------------------------------------------------
 # Entrypoint
 # ---------------------------------------------------------------------------
 
@@ -909,7 +849,6 @@ def main() -> None:
         outputs[f"hero-{mode}.svg"] = render_hero(data, mode)
         for proj in data["projects"]:
             outputs[f"project-{proj['slug']}-{mode}.svg"] = render_project_card(proj, mode)
-        outputs[f"stack-{mode}.svg"] = render_stack(mode)
 
     for filename, svg in outputs.items():
         (ASSETS_DIR / filename).write_text(svg, encoding="utf-8")

@@ -18,18 +18,6 @@
 
 <br />
 
-### Engineering Stack
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img src="./assets/stack-dark.svg" alt="Engineering Stack" width="100%" />
-  </picture>
-</div>
-
-<br />
-
 <p align="center">
   <a href="https://www.linkedin.com/in/harshit-madhav-pachauri/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://madhavharshit.github.io/Portfolio/">Portfolio</a> &nbsp;·&nbsp; <a href="https://footscape-phi.vercel.app/">Footscape Live</a>
 </p>
