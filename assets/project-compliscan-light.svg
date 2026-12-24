@@ -2,17 +2,23 @@
   <defs>
     <linearGradient id="pbg-compliscan-light" x1="0" y1="0" x2="440" y2="172" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F7F7F8"/>
+      <stop offset="48%" stop-color="#FAFAFB"/>
+      <stop offset="100%" stop-color="#F4F4F6"/>
     </linearGradient>
-    <radialGradient id="pglow-compliscan-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(396 30) rotate(135) scale(165 110)">
-      <stop offset="0%" stop-color="#18181B" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#18181B" stop-opacity="0"/>
+    <radialGradient id="pglow-compliscan-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(396 30) rotate(135) scale(175 118)">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="ptop-compliscan-light" x1="20" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#18181B" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#18181B" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#18181B" stop-opacity="0"/>
+    <linearGradient id="ptop-compliscan-light" x1="16" y1="0" x2="424" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#000000" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
+    <pattern id="pdots-compliscan-light" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#D0D0D8" opacity="0.32"/>
+    </pattern>
     <clipPath id="pclip-compliscan-light">
       <rect x="1" y="1" width="438" height="170" rx="15"/>
     </clipPath>
@@ -24,12 +30,12 @@
       50% { transform: translateY(-2.5px); }
     }
     @keyframes scanBeam {
-      0%, 100% { transform: translateY(0px); opacity: 0.95; }
-      50% { transform: translateY(20px); opacity: 0.55; }
+      0%, 100% { transform: translateY(0px); opacity: 1; }
+      50% { transform: translateY(20px); opacity: 0.6; }
     }
     @keyframes pulseSoft {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+      50% { opacity: 0.52; }
     }
     .float-slow { animation: floatSlow 3.8s ease-in-out infinite; }
     .scan-beam { animation: scanBeam 2.8s ease-in-out infinite; }
@@ -38,62 +44,63 @@
 
   <g clip-path="url(#pclip-compliscan-light)">
     <rect x="0" y="0" width="440" height="172" rx="15" fill="url(#pbg-compliscan-light)"/>
+    <rect x="0" y="0" width="440" height="172" fill="url(#pdots-compliscan-light)"/>
     <rect x="0" y="0" width="440" height="172" fill="url(#pglow-compliscan-light)"/>
     <rect x="0" y="0" width="440" height="1.5" fill="url(#ptop-compliscan-light)"/>
 
     <!-- Top Category Pill + Origin Badge -->
-    <rect x="20" y="16" width="120.4" height="19" rx="9.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
-    <circle cx="30" cy="25.5" r="2.3" fill="#18181B"/>
-    <text x="87.2" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.4" fill="#18181B">OCR · COMPLIANCE</text>
-    <rect x="147.4" y="16" width="103.6" height="19" rx="9.5" fill="none" stroke="#E4E4E7" stroke-width="1"/><text x="199.2" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" fill="#71717A">fork · sawaransh</text>
+    <rect x="20" y="16" width="120.4" height="19" rx="9.5" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/>
+    <circle cx="30" cy="25.5" r="2.3" fill="#000000"/>
+    <text x="87.2" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.4" fill="#09090B">OCR · COMPLIANCE</text>
+    <rect x="147.4" y="16" width="103.6" height="19" rx="9.5" fill="none" stroke="#D4D4DC" stroke-width="1"/><text x="199.2" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" fill="#666670">fork · sawaransh</text>
 
     <!-- Compact Animated Monochrome Artwork -->
-    <rect x="372" y="16" width="48" height="48" rx="12" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
+    <rect x="372" y="16" width="48" height="48" rx="12" fill="#F5F5F7" stroke="#DCDCE2" stroke-width="1"/>
         <g>
-          <rect x="382" y="25" width="28" height="30" rx="4" fill="none" stroke="#52525B" stroke-width="1.25" opacity="0.85"/>
-          <line x1="387" y1="32" x2="405" y2="32" stroke="#71717A" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="387" y1="38" x2="401" y2="38" stroke="#71717A" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="387" y1="44" x2="397" y2="44" stroke="#71717A" stroke-width="1.6" stroke-linecap="round"/>
-          <rect x="380" y="28" width="32" height="1.8" rx="0.9" fill="#18181B" class="scan-beam"/>
-          <circle cx="406" cy="50" r="5" fill="#18181B"/>
+          <rect x="382" y="25" width="28" height="30" rx="4" fill="none" stroke="#3F3F46" stroke-width="1.25" opacity="0.85"/>
+          <line x1="387" y1="32" x2="405" y2="32" stroke="#666670" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="387" y1="38" x2="401" y2="38" stroke="#666670" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="387" y1="44" x2="397" y2="44" stroke="#666670" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="380" y="28" width="32" height="1.8" rx="0.9" fill="#000000" class="scan-beam"/>
+          <circle cx="406" cy="50" r="5" fill="#000000"/>
           <path d="M403.7 50 L405.3 51.6 L408.3 48.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
 
     <!-- Project Title & 2-Line Description -->
-    <text x="20" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.45" fill="#09090B">CompliScan</text>
-    <text x="20" y="76.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#52525B">OCR-powered inspection platform for checking</text><text x="20" y="92.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#52525B">product-label declarations &amp; compliance cases.</text>
+    <text x="20" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.45" fill="#000000">CompliScan</text>
+    <text x="20" y="76.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#3F3F46">OCR-powered inspection platform for checking</text><text x="20" y="92.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#3F3F46">product-label declarations &amp; compliance cases.</text>
 
     <!-- Tech Stack Chips -->
-    <g><rect x="20.0" y="106.0" width="76.5" height="20.0" rx="10.0" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/><text x="58.2" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#27272A">PaddleOCR</text></g><g><rect x="102.5" y="106.0" width="76.5" height="20.0" rx="10.0" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/><text x="140.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#27272A">Tesseract</text></g><g><rect x="185.0" y="106.0" width="63.5" height="20.0" rx="10.0" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/><text x="216.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#27272A">FastAPI</text></g>
+    <g><rect x="20.0" y="106.0" width="76.5" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/><text x="58.2" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#18181B">PaddleOCR</text></g><g><rect x="102.5" y="106.0" width="76.5" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/><text x="140.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#18181B">Tesseract</text></g><g><rect x="185.0" y="106.0" width="63.5" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/><text x="216.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#18181B">FastAPI</text></g>
 
     <!-- Divider -->
-    <line x1="20" y1="135" x2="420" y2="135" stroke="#E4E4E7" stroke-width="1"/>
+    <line x1="20" y1="135" x2="420" y2="135" stroke="#E4E4EA" stroke-width="1"/>
 
     <!-- Footer Telemetry Row -->
-    <circle cx="25.5" cy="153.5" r="3.6" fill="#3F3F46"/>
-    <text x="35.5" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#18181B">Python</text>
+    <circle cx="25.5" cy="153.5" r="3.6" fill="#27272A"/>
+    <text x="35.5" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#09090B">Python</text>
 
     <!-- Stars -->
     <path d="M91.6 149.2 L93.1 152.2 L96.3 152.7 L93.9 154.9 L94.5 158.1 L91.6 156.6 L88.7 158.1 L89.3 154.9 L86.9 152.7 L90.1 152.2 Z"
-          fill="none" stroke="#71717A" stroke-width="1.15" stroke-linejoin="round"/>
-    <text x="100.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#52525B">0</text>
+          fill="none" stroke="#666670" stroke-width="1.15" stroke-linejoin="round"/>
+    <text x="100.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#3F3F46">0</text>
 
     <!-- Forks -->
-    <g stroke="#71717A" stroke-width="1.15" fill="none" stroke-linecap="round">
+    <g stroke="#666670" stroke-width="1.15" fill="none" stroke-linecap="round">
       <circle cx="133.6" cy="150.2" r="1.6"/>
       <circle cx="139.2" cy="150.2" r="1.6"/>
       <circle cx="136.4" cy="157.3" r="1.6"/>
       <path d="M133.6 151.8 V153.6 Q133.6 154.8 136.4 154.8 Q139.2 154.8 139.2 151.8 M136.4 154.8 V155.7"/>
     </g>
-    <text x="145.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#52525B">0</text>
+    <text x="145.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#3F3F46">0</text>
 
     <!-- Synced Age -->
-    <text x="179.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#71717A">· 2d ago</text>
+    <text x="179.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#666670">· 2d ago</text>
 
     <!-- Inverted Monochrome Explore Pill -->
-    <rect x="344" y="143" width="76" height="21" rx="10.5" fill="#18181B"/>
-    <text x="382" y="156.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#FAFAFA">Explore ↗</text>
+    <rect x="344" y="143" width="76" height="21" rx="10.5" fill="#000000"/>
+    <text x="382" y="156.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Explore ↗</text>
   </g>
 
-  <rect x="0.75" y="0.75" width="438.5" height="170.5" rx="15" stroke="#E4E4E7" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="438.5" height="170.5" rx="15" stroke="#D8D8DF" stroke-width="1.2"/>
 </svg>

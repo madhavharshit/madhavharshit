@@ -2,17 +2,23 @@
   <defs>
     <linearGradient id="pbg-skillbridge-light" x1="0" y1="0" x2="440" y2="172" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F7F7F8"/>
+      <stop offset="48%" stop-color="#FAFAFB"/>
+      <stop offset="100%" stop-color="#F4F4F6"/>
     </linearGradient>
-    <radialGradient id="pglow-skillbridge-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(396 30) rotate(135) scale(165 110)">
-      <stop offset="0%" stop-color="#18181B" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#18181B" stop-opacity="0"/>
+    <radialGradient id="pglow-skillbridge-light" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(396 30) rotate(135) scale(175 118)">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="ptop-skillbridge-light" x1="20" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#18181B" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#18181B" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#18181B" stop-opacity="0"/>
+    <linearGradient id="ptop-skillbridge-light" x1="16" y1="0" x2="424" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#000000" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
+    <pattern id="pdots-skillbridge-light" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#D0D0D8" opacity="0.32"/>
+    </pattern>
     <clipPath id="pclip-skillbridge-light">
       <rect x="1" y="1" width="438" height="170" rx="15"/>
     </clipPath>
@@ -24,12 +30,12 @@
       50% { transform: translateY(-2.5px); }
     }
     @keyframes scanBeam {
-      0%, 100% { transform: translateY(0px); opacity: 0.95; }
-      50% { transform: translateY(20px); opacity: 0.55; }
+      0%, 100% { transform: translateY(0px); opacity: 1; }
+      50% { transform: translateY(20px); opacity: 0.6; }
     }
     @keyframes pulseSoft {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+      50% { opacity: 0.52; }
     }
     .float-slow { animation: floatSlow 3.8s ease-in-out infinite; }
     .scan-beam { animation: scanBeam 2.8s ease-in-out infinite; }
@@ -38,63 +44,64 @@
 
   <g clip-path="url(#pclip-skillbridge-light)">
     <rect x="0" y="0" width="440" height="172" rx="15" fill="url(#pbg-skillbridge-light)"/>
+    <rect x="0" y="0" width="440" height="172" fill="url(#pdots-skillbridge-light)"/>
     <rect x="0" y="0" width="440" height="172" fill="url(#pglow-skillbridge-light)"/>
     <rect x="0" y="0" width="440" height="1.5" fill="url(#ptop-skillbridge-light)"/>
 
     <!-- Top Category Pill + Origin Badge -->
-    <rect x="20" y="16" width="108.6" height="19" rx="9.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
-    <circle cx="30" cy="25.5" r="2.3" fill="#18181B"/>
-    <text x="81.3" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.4" fill="#18181B">AI · MOBILE AR</text>
-    <rect x="135.6" y="16" width="58.8" height="19" rx="9.5" fill="#18181B" fill-opacity="0.11" stroke="#D4D4D8" stroke-width="1"/><text x="165.0" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" fill="#18181B">original</text>
+    <rect x="20" y="16" width="108.6" height="19" rx="9.5" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/>
+    <circle cx="30" cy="25.5" r="2.3" fill="#000000"/>
+    <text x="81.3" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.4" fill="#09090B">AI · MOBILE AR</text>
+    <rect x="135.6" y="16" width="58.8" height="19" rx="9.5" fill="#000000" fill-opacity="0.11" stroke="#A1A1AA" stroke-width="1"/><text x="165.0" y="28.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9" font-weight="600" fill="#09090B">original</text>
 
     <!-- Compact Animated Monochrome Artwork -->
-    <rect x="372" y="16" width="48" height="48" rx="12" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/>
+    <rect x="372" y="16" width="48" height="48" rx="12" fill="#F5F5F7" stroke="#DCDCE2" stroke-width="1"/>
         <g>
           <path d="M380 28 L380 24 L384 24 M408 24 L412 24 L412 28 M380 52 L380 56 L384 56 M408 56 L412 56 L412 52"
-                stroke="#71717A" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/>
+                stroke="#666670" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/>
           <g class="float-slow">
-            <polygon points="396,28 407,34.5 396,41 385,34.5" fill="#18181B" fill-opacity="0.14" stroke="#18181B" stroke-width="1.25"/>
-            <polygon points="385,34.5 396,41 396,52 385,45.5" fill="#18181B" fill-opacity="0.07" stroke="#52525B" stroke-width="1.2"/>
-            <polygon points="407,34.5 396,41 396,52 407,45.5" fill="#18181B" fill-opacity="0.04" stroke="#52525B" stroke-width="1.2"/>
-            <circle cx="396" cy="41" r="1.9" fill="#18181B"/>
+            <polygon points="396,28 407,34.5 396,41 385,34.5" fill="#000000" fill-opacity="0.14" stroke="#000000" stroke-width="1.25"/>
+            <polygon points="385,34.5 396,41 396,52 385,45.5" fill="#000000" fill-opacity="0.07" stroke="#3F3F46" stroke-width="1.2"/>
+            <polygon points="407,34.5 396,41 396,52 407,45.5" fill="#000000" fill-opacity="0.04" stroke="#3F3F46" stroke-width="1.2"/>
+            <circle cx="396" cy="41" r="1.9" fill="#000000"/>
           </g>
         </g>
 
     <!-- Project Title & 2-Line Description -->
-    <text x="20" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.45" fill="#09090B">SkillBridge</text>
-    <text x="20" y="76.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#52525B">Technical manuals &amp; videos turned into searchable</text><text x="20" y="92.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#52525B">knowledge and hands-on mobile AR training.</text>
+    <text x="20" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.45" fill="#000000">SkillBridge</text>
+    <text x="20" y="76.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#3F3F46">Technical manuals &amp; videos turned into searchable</text><text x="20" y="92.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#3F3F46">knowledge and hands-on mobile AR training.</text>
 
     <!-- Tech Stack Chips -->
-    <g><rect x="20.0" y="106.0" width="37.5" height="20.0" rx="10.0" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/><text x="38.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#27272A">RAG</text></g><g><rect x="63.5" y="106.0" width="50.5" height="20.0" rx="10.0" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/><text x="88.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#27272A">FAISS</text></g><g><rect x="120.0" y="106.0" width="63.5" height="20.0" rx="10.0" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/><text x="151.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#27272A">Whisper</text></g><g><rect x="189.5" y="106.0" width="57.0" height="20.0" rx="10.0" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="1"/><text x="218.0" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#27272A">MindAR</text></g>
+    <g><rect x="20.0" y="106.0" width="37.5" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/><text x="38.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#18181B">RAG</text></g><g><rect x="63.5" y="106.0" width="50.5" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/><text x="88.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#18181B">FAISS</text></g><g><rect x="120.0" y="106.0" width="63.5" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/><text x="151.8" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#18181B">Whisper</text></g><g><rect x="189.5" y="106.0" width="57.0" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#D4D4DC" stroke-width="1"/><text x="218.0" y="119.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="500" fill="#18181B">MindAR</text></g>
 
     <!-- Divider -->
-    <line x1="20" y1="135" x2="420" y2="135" stroke="#E4E4E7" stroke-width="1"/>
+    <line x1="20" y1="135" x2="420" y2="135" stroke="#E4E4EA" stroke-width="1"/>
 
     <!-- Footer Telemetry Row -->
-    <circle cx="25.5" cy="153.5" r="3.6" fill="#3F3F46"/>
-    <text x="35.5" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#18181B">Python</text>
+    <circle cx="25.5" cy="153.5" r="3.6" fill="#27272A"/>
+    <text x="35.5" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" fill="#09090B">Python</text>
 
     <!-- Stars -->
     <path d="M91.6 149.2 L93.1 152.2 L96.3 152.7 L93.9 154.9 L94.5 158.1 L91.6 156.6 L88.7 158.1 L89.3 154.9 L86.9 152.7 L90.1 152.2 Z"
-          fill="none" stroke="#71717A" stroke-width="1.15" stroke-linejoin="round"/>
-    <text x="100.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#52525B">2</text>
+          fill="none" stroke="#666670" stroke-width="1.15" stroke-linejoin="round"/>
+    <text x="100.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#3F3F46">2</text>
 
     <!-- Forks -->
-    <g stroke="#71717A" stroke-width="1.15" fill="none" stroke-linecap="round">
+    <g stroke="#666670" stroke-width="1.15" fill="none" stroke-linecap="round">
       <circle cx="133.6" cy="150.2" r="1.6"/>
       <circle cx="139.2" cy="150.2" r="1.6"/>
       <circle cx="136.4" cy="157.3" r="1.6"/>
       <path d="M133.6 151.8 V153.6 Q133.6 154.8 136.4 154.8 Q139.2 154.8 139.2 151.8 M136.4 154.8 V155.7"/>
     </g>
-    <text x="145.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#52525B">1</text>
+    <text x="145.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#3F3F46">1</text>
 
     <!-- Synced Age -->
-    <text x="179.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#71717A">· 1d ago</text>
+    <text x="179.6" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#666670">· 1d ago</text>
 
     <!-- Inverted Monochrome Explore Pill -->
-    <rect x="344" y="143" width="76" height="21" rx="10.5" fill="#18181B"/>
-    <text x="382" y="156.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#FAFAFA">Explore ↗</text>
+    <rect x="344" y="143" width="76" height="21" rx="10.5" fill="#000000"/>
+    <text x="382" y="156.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#FFFFFF">Explore ↗</text>
   </g>
 
-  <rect x="0.75" y="0.75" width="438.5" height="170.5" rx="15" stroke="#E4E4E7" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="438.5" height="170.5" rx="15" stroke="#D8D8DF" stroke-width="1.2"/>
 </svg>

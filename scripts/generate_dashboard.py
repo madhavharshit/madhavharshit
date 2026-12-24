@@ -108,59 +108,67 @@ HERO_STACK_TILES: list[tuple[str, str]] = [
     ("docker", "Docker"),
 ]
 
-# Swiss Editorial Monochrome Palette (Pure Neutral Zinc/Obsidian & Alabaster/Ink)
+# OLED Tech-Black & Precision Ceramic White Palette
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
-        "canvas": "#0D1117",
-        "card_top": "#15171C",
-        "card_bot": "#0C0E12",
-        "subcard": "#1A1D23",
-        "subcard_border": "#2A2E37",
-        "border": "#262A33",
-        "border_hi": "#3F4552",
-        "grid_dot": "#2E333E",
-        "text_primary": "#FAFAFA",
-        "text_bright": "#E4E4E7",
-        "text_secondary": "#A1A1AA",
-        "text_muted": "#71717A",
-        "accent": "#F4F4F5",
-        "accent_soft": "#D4D4D8",
-        "accent_dim": "#52525B",
-        "pill_bg": "#181B21",
-        "pill_border": "#2C303A",
-        "pill_text": "#D4D4D8",
-        "cta_bg": "#F4F4F5",
-        "cta_text": "#09090B",
-        "divider": "#232730",
+        "canvas": "#000000",
+        "card_top": "#0E0E12",
+        "card_mid": "#060608",
+        "card_bot": "#020203",
+        "subcard_top": "#121216",
+        "subcard": "#0A0A0D",
+        "subcard_border": "#2A2A32",
+        "subcard_hi": "#454552",
+        "border": "#27272F",
+        "border_hi": "#484854",
+        "grid_dot": "#34343E",
+        "text_primary": "#FFFFFF",
+        "text_bright": "#F4F4F6",
+        "text_secondary": "#C4C4CE",
+        "text_muted": "#8A8A96",
+        "accent": "#FFFFFF",
+        "accent_soft": "#E4E4EA",
+        "accent_dim": "#5A5A66",
+        "pill_bg": "#0B0B0F",
+        "pill_border": "#2D2D36",
+        "pill_text": "#E4E4EC",
+        "cta_bg": "#FFFFFF",
+        "cta_text": "#000000",
+        "divider": "#1D1D24",
         "glow": "#FFFFFF",
-        "glow_opacity": "0.08",
-        "rim_opacity": "0.35",
+        "glow_opacity": "0.11",
+        "rim_opacity": "0.70",
+        "sheen_opacity": "0.06",
     },
     "light": {
         "canvas": "#FFFFFF",
         "card_top": "#FFFFFF",
-        "card_bot": "#F7F7F8",
-        "subcard": "#F4F4F5",
-        "subcard_border": "#E4E4E7",
-        "border": "#E4E4E7",
-        "border_hi": "#D4D4D8",
-        "grid_dot": "#D4D4D8",
-        "text_primary": "#09090B",
-        "text_bright": "#18181B",
-        "text_secondary": "#52525B",
-        "text_muted": "#71717A",
-        "accent": "#18181B",
-        "accent_soft": "#3F3F46",
+        "card_mid": "#FAFAFB",
+        "card_bot": "#F4F4F6",
+        "subcard_top": "#FFFFFF",
+        "subcard": "#F5F5F7",
+        "subcard_border": "#DCDCE2",
+        "subcard_hi": "#A1A1AA",
+        "border": "#D8D8DF",
+        "border_hi": "#A1A1AA",
+        "grid_dot": "#D0D0D8",
+        "text_primary": "#000000",
+        "text_bright": "#09090B",
+        "text_secondary": "#3F3F46",
+        "text_muted": "#666670",
+        "accent": "#000000",
+        "accent_soft": "#27272A",
         "accent_dim": "#A1A1AA",
-        "pill_bg": "#F4F4F5",
-        "pill_border": "#E4E4E7",
-        "pill_text": "#27272A",
-        "cta_bg": "#18181B",
-        "cta_text": "#FAFAFA",
-        "divider": "#E4E4E7",
-        "glow": "#18181B",
-        "glow_opacity": "0.05",
-        "rim_opacity": "0.22",
+        "pill_bg": "#FFFFFF",
+        "pill_border": "#D4D4DC",
+        "pill_text": "#18181B",
+        "cta_bg": "#000000",
+        "cta_text": "#FFFFFF",
+        "divider": "#E4E4EA",
+        "glow": "#000000",
+        "glow_opacity": "0.045",
+        "rim_opacity": "0.30",
+        "sheen_opacity": "0.03",
     },
 }
 
@@ -476,7 +484,9 @@ def render_hero(data: dict[str, Any], mode: str) -> str:
         tiles_svg.append(
             f'<g>'
             f'<rect x="{tx:.1f}" y="{tile_y:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" rx="10" '
-            f'fill="{t["subcard"]}" fill-opacity="0.86" stroke="{t["subcard_border"]}" stroke-width="1"/>'
+            f'fill="url(#keycap-{mode})" stroke="{t["subcard_border"]}" stroke-width="1"/>'
+            f'<line x1="{tx + 12:.1f}" y1="{tile_y + 0.6:.1f}" x2="{tx + tile_w - 12:.1f}" y2="{tile_y + 0.6:.1f}" '
+            f'stroke="{t["accent"]}" stroke-opacity="0.32" stroke-width="0.9"/>'
             f'{render_tech_icon(icon_key, cx, tile_y + 15.5, t)}'
             f'<text x="{cx:.1f}" y="{tile_y + 35.5:.1f}" text-anchor="middle" '
             f'font-family="{FONT_SANS}" font-size="10" font-weight="600" fill="{t["text_bright"]}">{escape(label)}</text>'
@@ -490,27 +500,47 @@ def render_hero(data: dict[str, Any], mode: str) -> str:
   <defs>
     <linearGradient id="bg-{mode}" x1="0" y1="0" x2="900" y2="204" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['card_top']}"/>
+      <stop offset="45%" stop-color="{t['card_mid']}"/>
       <stop offset="100%" stop-color="{t['card_bot']}"/>
     </linearGradient>
-    <linearGradient id="border-rim-{mode}" x1="60" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="keycap-{mode}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['subcard_top']}"/>
+      <stop offset="100%" stop-color="{t['subcard']}"/>
+    </linearGradient>
+    <linearGradient id="sheen-{mode}" x1="0" y1="0" x2="520" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['glow']}" stop-opacity="{t['sheen_opacity']}"/>
+      <stop offset="45%" stop-color="{t['glow']}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{t['glow']}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="border-rim-{mode}" x1="40" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="{t['rim_opacity']}"/>
+      <stop offset="28%" stop-color="{t['accent']}" stop-opacity="{t['rim_opacity']}"/>
+      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="0.9"/>
+      <stop offset="72%" stop-color="{t['accent']}" stop-opacity="{t['rim_opacity']}"/>
       <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="name-grad-{mode}" x1="28" y1="50" x2="500" y2="90" gradientUnits="userSpaceOnUse">
+    <linearGradient id="name-grad-{mode}" x1="28" y1="48" x2="500" y2="92" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['text_primary']}"/>
-      <stop offset="100%" stop-color="{t['accent_soft']}"/>
+      <stop offset="70%" stop-color="{t['text_primary']}"/>
+      <stop offset="100%" stop-color="{t['text_secondary']}"/>
     </linearGradient>
-    <radialGradient id="spot-1-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 10) rotate(16) scale(360 140)">
+    <radialGradient id="spot-1-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 0) rotate(12) scale(400 135)">
       <stop offset="0%" stop-color="{t['glow']}" stop-opacity="{t['glow_opacity']}"/>
       <stop offset="100%" stop-color="{t['glow']}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="spot-2-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(790 76) scale(140 110)">
+    <radialGradient id="spot-2-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(794 86) scale(130 105)">
       <stop offset="0%" stop-color="{t['glow']}" stop-opacity="{t['glow_opacity']}"/>
       <stop offset="100%" stop-color="{t['glow']}" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="dots-{mode}" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="{t['grid_dot']}" opacity="0.48"/>
+    <filter id="glow-{mode}" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dots-{mode}" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="{t['grid_dot']}" opacity="0.45"/>
     </pattern>
     <clipPath id="hero-clip-{mode}">
       <rect x="1" y="1" width="898" height="202" rx="16"/>
@@ -520,14 +550,14 @@ def render_hero(data: dict[str, Any], mode: str) -> str:
   <style>
     @keyframes pulseDot {{
       0%, 100% {{ opacity: 1; transform: scale(1); }}
-      50% {{ opacity: 0.4; transform: scale(0.85); }}
+      50% {{ opacity: 0.45; transform: scale(0.86); }}
     }}
     @keyframes pulseRing {{
-      0% {{ opacity: 0.55; r: 3.5; }}
-      100% {{ opacity: 0; r: 9; }}
+      0% {{ opacity: 0.65; r: 3.5; }}
+      100% {{ opacity: 0; r: 10; }}
     }}
     @keyframes breathe {{
-      0%, 100% {{ opacity: 0.8; }}
+      0%, 100% {{ opacity: 0.78; }}
       50% {{ opacity: 1; }}
     }}
     @keyframes spinSlow {{
@@ -555,9 +585,9 @@ def render_hero(data: dict[str, Any], mode: str) -> str:
     }}
     .live-dot {{ animation: pulseDot 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
     .live-ring {{ animation: pulseRing 2.4s ease-out infinite; }}
-    .spot {{ animation: breathe 8s ease-in-out infinite; }}
-    .orbit-1 {{ animation: spinSlow 32s linear infinite; transform-origin: 794px 86px; }}
-    .orbit-2 {{ animation: spinRev 22s linear infinite; transform-origin: 794px 86px; }}
+    .spot {{ animation: breathe 7s ease-in-out infinite; }}
+    .orbit-1 {{ animation: spinSlow 30s linear infinite; transform-origin: 794px 86px; }}
+    .orbit-2 {{ animation: spinRev 20s linear infinite; transform-origin: 794px 86px; }}
     .r1 {{ animation: role1 9s ease-in-out infinite; }}
     .r2 {{ animation: role2 9s ease-in-out infinite; }}
     .r3 {{ animation: role3 9s ease-in-out infinite; }}
@@ -566,56 +596,65 @@ def render_hero(data: dict[str, Any], mode: str) -> str:
   <g clip-path="url(#hero-clip-{mode})">
     <rect x="0" y="0" width="900" height="204" rx="16" fill="url(#bg-{mode})"/>
     <rect x="0" y="0" width="900" height="204" fill="url(#dots-{mode})"/>
+    <rect x="0" y="0" width="900" height="204" fill="url(#sheen-{mode})"/>
     <rect x="0" y="0" width="900" height="204" fill="url(#spot-1-{mode})" class="spot"/>
     <rect x="0" y="0" width="900" height="204" fill="url(#spot-2-{mode})" class="spot"/>
-    <rect x="0" y="0" width="900" height="1.6" fill="url(#border-rim-{mode})"/>
+    <rect x="0" y="0" width="900" height="1.5" fill="url(#border-rim-{mode})"/>
 
-    <!-- Compact Architectural Orbital Wireframe -->
-    <g opacity="0.88">
-      <circle cx="794" cy="86" r="40" stroke="{t['border_hi']}" stroke-width="1" stroke-dasharray="2 4" opacity="0.65"/>
+    <!-- Precision Hardware Corner Micro-Ticks -->
+    <g stroke="{t['border_hi']}" stroke-width="1" opacity="0.7">
+      <path d="M12 16 H18 M15 13 V19"/>
+      <path d="M882 16 H888 M885 13 V19"/>
+      <path d="M12 188 H18 M15 185 V191"/>
+      <path d="M882 188 H888 M885 185 V191"/>
+    </g>
+
+    <!-- Precision OLED Orbital Wireframe -->
+    <g opacity="0.95">
+      <circle cx="794" cy="86" r="41" stroke="{t['border_hi']}" stroke-width="1" stroke-dasharray="2 4" opacity="0.75"/>
       <g class="orbit-1">
-        <circle cx="794" cy="86" r="30" stroke="{t['accent_soft']}" stroke-width="1.1" stroke-dasharray="20 12 4 12" opacity="0.55"/>
-        <circle cx="824" cy="86" r="2.8" fill="{t['accent']}"/>
-        <circle cx="764" cy="86" r="2.2" fill="{t['text_secondary']}"/>
+        <circle cx="794" cy="86" r="30.5" stroke="{t['accent']}" stroke-width="1.15" stroke-dasharray="22 12 4 12" opacity="0.72"/>
+        <circle cx="824.5" cy="86" r="2.8" fill="{t['accent']}" filter="url(#glow-{mode})"/>
+        <circle cx="763.5" cy="86" r="2.2" fill="{t['text_secondary']}"/>
       </g>
       <g class="orbit-2">
-        <circle cx="794" cy="86" r="19" stroke="{t['text_secondary']}" stroke-width="1" stroke-dasharray="10 8" opacity="0.6"/>
-        <circle cx="794" cy="67" r="2.4" fill="{t['accent_soft']}"/>
+        <circle cx="794" cy="86" r="19.5" stroke="{t['text_secondary']}" stroke-width="1.05" stroke-dasharray="10 7" opacity="0.75"/>
+        <circle cx="794" cy="66.5" r="2.4" fill="{t['accent']}"/>
       </g>
-      <polygon points="794,74 805,86 794,98 783,86" fill="{t['accent']}" fill-opacity="0.06" stroke="{t['accent']}" stroke-width="1.2"/>
-      <circle cx="794" cy="86" r="2.6" fill="{t['accent']}"/>
-      <path d="M764 60 L764 55 L769 55 M819 55 L824 55 L824 60 M764 112 L764 117 L769 117 M819 117 L824 117 L824 112"
-            stroke="{t['text_muted']}" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+      <polygon points="794,74 805,86 794,98 783,86" fill="{t['accent']}" fill-opacity="0.1" stroke="{t['accent']}" stroke-width="1.35"/>
+      <circle cx="794" cy="86" r="2.8" fill="{t['accent']}" filter="url(#glow-{mode})"/>
+      <path d="M763 59 L763 54 L768 54 M820 54 L825 54 L825 59 M763 113 L763 118 L768 118 M820 118 L825 118 L825 113"
+            stroke="{t['text_muted']}" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/>
     </g>
 
     <!-- Top Status Bar -->
     <g>
       <circle cx="35" cy="25" r="3.4" fill="{t['accent']}" class="live-ring"/>
-      <circle cx="35" cy="25" r="3.4" fill="{t['accent']}" class="live-dot"/>
-      <text x="48" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['text_secondary']}">{escape(status_text)}</text>
+      <circle cx="35" cy="25" r="3.4" fill="{t['accent']}" class="live-dot" filter="url(#glow-{mode})"/>
+      <text x="48" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.3" fill="{t['text_secondary']}">{escape(status_text)}</text>
 
       <rect x="{sync_x:.1f}" y="14" width="{sync_w:.1f}" height="21" rx="10.5" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-      <text x="{sync_x + sync_w/2:.1f}" y="28" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="500" fill="{t['text_muted']}">{escape(sync_pill)}</text>
+      <text x="{sync_x + sync_w/2:.1f}" y="28" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{t['text_secondary']}">{escape(sync_pill)}</text>
     </g>
 
     <!-- Identity & Animated Role Switcher -->
-    <text x="28" y="72" font-family="{FONT_SANS}" font-size="31" font-weight="800" letter-spacing="-0.8" fill="url(#name-grad-{mode})">{escape(DISPLAY_NAME)}</text>
+    <text x="28" y="72" font-family="{FONT_SANS}" font-size="31" font-weight="800" letter-spacing="-0.85" fill="url(#name-grad-{mode})">{escape(DISPLAY_NAME)}</text>
 
     <g font-family="{FONT_MONO}" font-size="12" font-weight="600">
       <g class="r1">
-        <text x="28" y="96" fill="{t['text_bright']}">▸  Applied AI · Retrieval-Augmented Systems &amp; OCR</text>
+        <text x="28" y="96" fill="{t['text_primary']}">▸  Applied AI · Retrieval-Augmented Systems &amp; OCR</text>
       </g>
       <g class="r2">
-        <text x="28" y="96" fill="{t['text_bright']}">▸  Full-Stack &amp; Cross-Platform Engineering (Web · Android · macOS)</text>
+        <text x="28" y="96" fill="{t['text_primary']}">▸  Full-Stack &amp; Cross-Platform Engineering (Web · Android · macOS)</text>
       </g>
       <g class="r3">
-        <text x="28" y="96" fill="{t['text_bright']}">▸  Computer Vision &amp; Hands-On Mobile Augmented Reality</text>
+        <text x="28" y="96" fill="{t['text_primary']}">▸  Computer Vision &amp; Hands-On Mobile Augmented Reality</text>
       </g>
     </g>
 
     <text x="28" y="121" font-family="{FONT_SANS}" font-size="13.2" font-weight="400" fill="{t['text_secondary']}">{escape(BIO_TAGLINE)}</text>
 
-    <!-- Single-Line Monochrome Tech Stack Strip -->
+    <!-- Single-Line Anodized Tech-Black Keycap Strip -->
     {"".join(tiles_svg)}
   </g>
 
@@ -745,17 +784,23 @@ def render_project_card(project: dict[str, Any], mode: str) -> str:
   <defs>
     <linearGradient id="pbg-{slug}-{mode}" x1="0" y1="0" x2="440" y2="172" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['card_top']}"/>
+      <stop offset="48%" stop-color="{t['card_mid']}"/>
       <stop offset="100%" stop-color="{t['card_bot']}"/>
     </linearGradient>
-    <radialGradient id="pglow-{slug}-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(396 30) rotate(135) scale(165 110)">
+    <radialGradient id="pglow-{slug}-{mode}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(396 30) rotate(135) scale(175 118)">
       <stop offset="0%" stop-color="{t['glow']}" stop-opacity="{t['glow_opacity']}"/>
       <stop offset="100%" stop-color="{t['glow']}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="ptop-{slug}-{mode}" x1="20" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ptop-{slug}-{mode}" x1="16" y1="0" x2="424" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="{t['rim_opacity']}"/>
+      <stop offset="35%" stop-color="{t['accent']}" stop-opacity="{t['rim_opacity']}"/>
+      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="{t['accent']}" stop-opacity="{t['rim_opacity']}"/>
       <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
     </linearGradient>
+    <pattern id="pdots-{slug}-{mode}" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="{t['grid_dot']}" opacity="0.32"/>
+    </pattern>
     <clipPath id="pclip-{slug}-{mode}">
       <rect x="1" y="1" width="438" height="170" rx="15"/>
     </clipPath>
@@ -767,12 +812,12 @@ def render_project_card(project: dict[str, Any], mode: str) -> str:
       50% {{ transform: translateY(-2.5px); }}
     }}
     @keyframes scanBeam {{
-      0%, 100% {{ transform: translateY(0px); opacity: 0.95; }}
-      50% {{ transform: translateY(20px); opacity: 0.55; }}
+      0%, 100% {{ transform: translateY(0px); opacity: 1; }}
+      50% {{ transform: translateY(20px); opacity: 0.6; }}
     }}
     @keyframes pulseSoft {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.5; }}
+      50% {{ opacity: 0.52; }}
     }}
     .float-slow {{ animation: floatSlow 3.8s ease-in-out infinite; }}
     .scan-beam {{ animation: scanBeam 2.8s ease-in-out infinite; }}
@@ -781,6 +826,7 @@ def render_project_card(project: dict[str, Any], mode: str) -> str:
 
   <g clip-path="url(#pclip-{slug}-{mode})">
     <rect x="0" y="0" width="440" height="172" rx="15" fill="url(#pbg-{slug}-{mode})"/>
+    <rect x="0" y="0" width="440" height="172" fill="url(#pdots-{slug}-{mode})"/>
     <rect x="0" y="0" width="440" height="172" fill="url(#pglow-{slug}-{mode})"/>
     <rect x="0" y="0" width="440" height="1.5" fill="url(#ptop-{slug}-{mode})"/>
 
