@@ -95,7 +95,7 @@
     <text x="172.0" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#C4C4CE">0</text>
 
     <!-- Synced Age -->
-    <text x="206.0" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8A8A96">· 1d ago</text>
+    <text x="206.0" y="157" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#8A8A96">· 2d ago</text>
 
     <!-- Inverted Monochrome Explore Pill -->
     <rect x="344" y="143" width="76" height="21" rx="10.5" fill="#FFFFFF"/>
